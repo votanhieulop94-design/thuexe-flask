@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Xe – Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #eef1f5;
+        }
+
+        header {
+            background: #1e40af;
+            padding: 18px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logout {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #dc2626;
+            padding: 8px 14px;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* LEFT FORM */
+        .form-box {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            max-width: 450px;
+        }
+
+        .form-box h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .form-box h2::before {
+            content: "+";
+            font-size: 26px;
+            color: #7c3aed;
+            font-weight: bold;
+        }
+
+        .form-box input,
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            font-size: 15px;
+            margin-bottom: 14px;
+            box-sizing: border-box;
+            transition: 0.2s;
+        }
+
+        .form-box input:focus,
+        .form-box textarea:focus,
+        .form-box select:focus {
+            border-color: #6366f1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+        }
+
+        .form-box label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+            font-size: 15px;
+        }
+
+        .form-box button {
+            margin-top: 5px;
+            width: 100%;
+            padding: 14px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .form-box button:hover {
+            background: #1e3a8a;
+        }
+
+        /* RIGHT LIST */
+        .car-list {
+            flex: 2;
+        }
+
+        .car-list h2 {
+            font-size: 22px;
+            color: #1e40af;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .car-card {
+            background: white;
+            padding: 18px;
+            display: flex;
+            gap: 20px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            transition: 0.25s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+        }
+
+        .car-card img {
+            width: 160px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .car-info {
+            flex: 1;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .car-info b {
+            font-size: 18px;
+            color: #1e40af;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-edit { background: #2563eb; }
+        .btn-delete { background: #dc2626; }
+
+        .action-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* FLASH MESSAGE */
+        .flash {
+            padding: 14px;
+            border-radius: 10px;
+            margin: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .success { background: #d1fae5; color:#065f46; }
+        .error { background:#fee2e2; color:#991b1b; }
+    </style>
+</head>
+
+<body>
+
+<header>🚗 ADMIN – QUẢN LÝ XE</header>
+<a href="/admin/logout" class="logout">Đăng xuất</a>
+
+{% with msgs = get_flashed_messages(with_categories=True) %}
+    {% for cat, msg in msgs %}
+        <div class="flash {{cat}}">{{ msg }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="container">
+
+    <!-- LEFT FORM -->
+    <div class="form-box">
+        <h2>Thêm xe</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input name="code" placeholder="Mã xe" required>
+            <input name="name" placeholder="Tên xe" required>
+            <textarea name="description" placeholder="Mô tả"></textarea>
+            <input name="tags" placeholder="Tags (VD: tự động, 4 chỗ)">
+            <input type="number" name="price_per_day" placeholder="Giá thuê/ngày" required>
+
+            <select name="status">
+                <option value="available">Còn xe</option>
+                <option value="unavailable">Hết xe</option>
+            </select>
+
+            <input name="lat" placeholder="Vĩ độ (lat)" required>
+            <input name="lng" placeholder="Kinh độ (lng)" required>
+            <input name="address" placeholder="Địa chỉ" required>
+
+            <label>Ảnh xe:</label>
+            <input type="file" name="image" accept="image/*">
+
+            <button>Thêm xe</button>
+        </form>
+    </div>
+
+    <!-- RIGHT LIST -->
+    <div class="car-list">
+        <h2>📋 Danh sách xe</h2>
+
+        {% for c in cars %}
+        <div class="car-card">
+            <img src="/static/car_images/{{c.image}}" alt="car">
+
+            <div class="car-info">
+                <b>{{c.name}}</b><br>
+                Mã xe: {{c.code}}<br>
+                Giá thuê: {{ "{:,.0f}".format(c.price_per_day) }} đ/ngày<br>
+                📍 {{c.address}}<br>
+                Trạng thái: <b>{{c.status}}</b>
+            </div>
+
+            {% if role == "superadmin" %}
+            <div class="action-box">
+                <a class="btn-edit" href="/admin/edit/{{c.id}}">Sửa</a>
+                <a class="btn-delete" href="/admin/delete/{{c.id}}">Xóa</a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

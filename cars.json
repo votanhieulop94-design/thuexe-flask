@@ -1,0 +1,43 @@
+[
+  {
+    "id": 1,
+    "code": "Vios2023",
+    "name": "Toyota Vios 2023",
+    "description": "Xe 4 chỗ, số tự động, tiết kiệm nhiên liệu.",
+    "tags": ["Số tự động", "4 chỗ", "Máy xăng"],
+    "price_per_day": 650000,
+    "status": "available",
+    "lat": 10.776889,
+    "lng": 106.700806,
+    "address": "Quận 1, TP.HCM",
+    "image": "vios.webp"
+  },
+
+  {
+    "id": 2,
+    "code": "KiaMorning2022",
+    "name": "Kia Morning 2022",
+    "description": "Xe nhỏ gọn, dễ di chuyển trong thành phố.",
+    "tags": ["4 chỗ", "Nhỏ gọn", "Máy xăng"],
+    "price_per_day": 500000,
+    "status": "available",
+    "lat": 10.780567,
+    "lng": 106.695234,
+    "address": "Quận 3, TP.HCM",
+    "image": "kiabuoisang.jpg"
+  },
+
+  {
+    "id": 3,
+    "code": "Xpander2023",
+    "name": "Mitsubishi Xpander 2023",
+    "description": "Xe 7 chỗ rộng rãi, đi gia đình cực tốt.",
+    "tags": ["7 chỗ", "Gia đình", "Tiết kiệm"],
+    "price_per_day": 900000,
+    "status": "available",
+    "lat": 10.762622,
+    "lng": 106.660172,
+    "address": "Quận 5, TP.HCM",
+    "image": "Xpander.jpg"
+  }
+]

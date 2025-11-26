@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa Thông Tin Xe</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef1f5;
+        }
+
+        header {
+            background: #1e40af;
+            padding: 18px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            padding: 10px 14px;
+            background: #6b7280;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        img.preview {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>⚙️ Sửa Thông Tin Xe</header>
+
+<div class="container">
+
+    <a href="/manage-cars" class="back-btn">⬅ Quay lại quản lý xe</a>
+
+    <h2>Chỉnh sửa xe: {{car.name}}</h2>
+
+    <!-- ẢNH XE -->
+    <img src="/static/car_images/{{car.image}}" class="preview">
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input name="code" value="{{car.code}}" placeholder="Mã xe" required>
+        <input name="name" value="{{car.name}}" placeholder="Tên xe" required>
+
+        <textarea name="description" placeholder="Mô tả">{{car.description}}</textarea>
+
+        <input name="tags" value="{{ ', '.join(car.tags) }}" placeholder="Tags (VD: tự động, 4 chỗ)">
+
+        <input type="number" name="price_per_day" value="{{car.price_per_day}}" placeholder="Giá thuê/ngày" required>
+
+        <select name="status">
+            <option value="available" {% if car.status=='available' %}selected{% endif %}>Còn xe</option>
+            <option value="unavailable" {% if car.status=='unavailable' %}selected{% endif %}>Hết xe</option>
+        </select>
+
+        <input name="lat" value="{{car.lat}}" placeholder="Vĩ độ (lat)" required>
+        <input name="lng" value="{{car.lng}}" placeholder="Kinh độ (lng)" required>
+        <input name="address" value="{{car.address}}" placeholder="Địa chỉ" required>
+
+        <label>Ảnh xe mới (không bắt buộc):</label>
+        <input type="file" name="image">
+
+        <button>Cập nhật xe</button>
+    </form>
+
+</div>
+
+</body>
+</html>
